@@ -1,0 +1,73 @@
+{
+  "name": "Exercise",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome do exerc\u00edcio"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descri\u00e7\u00e3o detalhada"
+    },
+    "muscle_group": {
+      "type": "string",
+      "enum": [
+        "peito",
+        "costas",
+        "ombros",
+        "biceps",
+        "triceps",
+        "antebraco",
+        "abdomen",
+        "quadriceps",
+        "posterior",
+        "gluteos",
+        "panturrilha",
+        "corpo_inteiro",
+        "cardio"
+      ],
+      "description": "Grupo muscular principal"
+    },
+    "secondary_muscles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "M\u00fasculos secund\u00e1rios"
+    },
+    "video_url": {
+      "type": "string",
+      "description": "URL do v\u00eddeo demonstrativo"
+    },
+    "thumbnail_url": {
+      "type": "string",
+      "description": "URL da thumbnail"
+    },
+    "equipment": {
+      "type": "string",
+      "description": "Equipamento necess\u00e1rio"
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": [
+        "iniciante",
+        "intermediario",
+        "avancado"
+      ],
+      "description": "N\u00edvel de dificuldade"
+    },
+    "instructions": {
+      "type": "string",
+      "description": "Instru\u00e7\u00f5es de execu\u00e7\u00e3o"
+    },
+    "instructor_id": {
+      "type": "string",
+      "description": "ID do instrutor que criou"
+    }
+  },
+  "required": [
+    "name",
+    "muscle_group"
+  ]
+}

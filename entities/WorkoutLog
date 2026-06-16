@@ -1,0 +1,110 @@
+{
+  "name": "TrainingPlan",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nome do cronograma"
+    },
+    "student_id": {
+      "type": "string",
+      "description": "ID do aluno"
+    },
+    "instructor_id": {
+      "type": "string",
+      "description": "ID do instrutor"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "por_periodo",
+        "por_execucao"
+      ],
+      "description": "Tipo: por per\u00edodo ou por quantidade de execu\u00e7\u00f5es"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data inicial (para tipo por_periodo)"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data final (para tipo por_periodo)"
+    },
+    "total_executions": {
+      "type": "number",
+      "description": "Total de execu\u00e7\u00f5es necess\u00e1rias (para tipo por_execucao)"
+    },
+    "current_executions": {
+      "type": "number",
+      "default": 0,
+      "description": "Execu\u00e7\u00f5es realizadas"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativo",
+        "pausado",
+        "concluido",
+        "expirado"
+      ],
+      "default": "ativo",
+      "description": "Status do cronograma"
+    },
+    "workouts": {
+      "type": "array",
+      "description": "Lista de treinos (A, B, C, etc.)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "exercises": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exercise_id": {
+                  "type": "string"
+                },
+                "exercise_name": {
+                  "type": "string"
+                },
+                "sets": {
+                  "type": "number"
+                },
+                "reps": {
+                  "type": "string"
+                },
+                "rest_seconds": {
+                  "type": "number"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "order": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Observa\u00e7\u00f5es gerais"
+    }
+  },
+  "required": [
+    "name",
+    "student_id",
+    "instructor_id",
+    "type"
+  ]
+}

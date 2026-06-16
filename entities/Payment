@@ -1,0 +1,64 @@
+{
+  "name": "Payment",
+  "type": "object",
+  "properties": {
+    "student_id": {
+      "type": "string",
+      "description": "ID do aluno"
+    },
+    "instructor_id": {
+      "type": "string",
+      "description": "ID do instrutor"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Valor da mensalidade"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de vencimento"
+    },
+    "paid_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Data do pagamento"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "pago",
+        "atrasado",
+        "cancelado"
+      ],
+      "default": "pendente",
+      "description": "Status do pagamento"
+    },
+    "month_ref": {
+      "type": "string",
+      "description": "M\u00eas de refer\u00eancia (ex: 2025-01)"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "pix",
+        "dinheiro",
+        "cartao",
+        "transferencia",
+        "outro"
+      ],
+      "description": "M\u00e9todo de pagamento"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "student_id",
+    "instructor_id",
+    "amount",
+    "due_date",
+    "status"
+  ]
+}

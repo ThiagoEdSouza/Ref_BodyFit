@@ -1,0 +1,37 @@
+{
+  "name": "AppSettings",
+  "type": "object",
+  "properties": {
+    "instructor_id": {
+      "type": "string",
+      "description": "ID do instrutor"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "URL do logo personalizado"
+    },
+    "primary_color": {
+      "type": "string",
+      "description": "Cor prim\u00e1ria (hex)"
+    },
+    "secondary_color": {
+      "type": "string",
+      "description": "Cor secund\u00e1ria (hex)"
+    },
+    "background_color": {
+      "type": "string",
+      "description": "Cor de fundo (hex)"
+    },
+    "app_name": {
+      "type": "string",
+      "description": "Nome personalizado do app"
+    },
+    "welcome_message": {
+      "type": "string",
+      "description": "Mensagem de boas-vindas"
+    }
+  },
+  "required": [
+    "instructor_id"
+  ]
+}
